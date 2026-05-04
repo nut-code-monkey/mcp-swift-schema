@@ -4,23 +4,31 @@
 import PackageDescription
 
 let package = Package(
-    name: "SwiftMcpSdkSchema",
+    name: "mcp-swift-schema",
+    platforms: [
+        .macOS("13.0"),
+        .macCatalyst("16.0"),
+        .iOS("16.0"),
+        .watchOS("9.0"),
+        .tvOS("16.0"),
+        .visionOS("1.0"),
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "SwiftMcpSdkSchema",
-            targets: ["SwiftMcpSdkSchema"]
-        ),
+        .library(name: "Schema", targets: ["Schema"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.0")
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "SwiftMcpSdkSchema"
+            name: "Schema",
+            dependencies: [
+                    .product(name: "MCP", package: "swift-sdk")
+                ]
         ),
         .testTarget(
-            name: "SwiftMcpSdkSchemaTests",
-            dependencies: ["SwiftMcpSdkSchema"]
+            name: "SchemaTests",
+            dependencies: ["Schema"]
         ),
     ],
     swiftLanguageModes: [.v6]
